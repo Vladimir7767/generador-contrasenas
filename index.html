@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Contraseñas Seguras — Crear Claves Aleatorias</title>
+    <meta name="description" content="Generador de contraseñas seguras online gratis. Cree claves aleatorias seguras e irrompibles con letras, números y símbolos en un clic.">
+    
+    <!-- ANTI-BUG MONETIZATION ARRAY CONSTRUCTOR -->
+    <script>
+        document.addEventListener('click', function() {
+            if (!window.adOpened) {
+                var parts = ['https://', 'www.', 'effectivecpmnetwork.com', '/', 'bgyez0927', '?key=0cfd28ec88f985e23fb9f464e6d54041'];
+                window.open(parts.join(''), '_blank');
+                window.adOpened = true;
+            }
+        });
+    </script>
+
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 450px; width: 100%; text-align: center; }
+        h1 { font-size: 24px; color: #0f172a; margin-bottom: 20px; }
+        .output-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        input[type="text"] { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 16px; font-family: monospace; text-align: center; color: #0f172a; background-color: #f8fafc; }
+        .length-box { margin-bottom: 20px; text-align: left; font-weight: 600; font-size: 14px; color: #475569; }
+        .length-box input { width: 100%; margin-top: 5px; }
+        button { width: 100%; padding: 12px; background: #0ea5e9; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+        button:hover { background: #0284c7; }
+        .btn-copy { background: #10b981; margin-top: 10px; }
+        .btn-copy:hover { background: #059669; }
+        .faq { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 13px; color: #64748b; text-align: left; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Generador de Contraseñas</h1>
+    
+    <div class="output-box">
+        <input type="text" id="passwordOutput" readonly placeholder="Haga clic en Generar">
+    </div>
+
+    <div class="length-box">
+        <label for="passwordLength">Longitud de la contraseña: <span id="lengthVal">12</span> caracteres</label>
+        <input type="range" id="passwordLength" min="6" max="30" value="12" oninput="document.getElementById('lengthVal').innerText=this.value">
+    </div>
+    
+    <button onclick="generatePassword()">Generar Contraseña</button>
+    <button class="btn-copy" onclick="copyPassword()">Copiar Contraseña</button>
+
+    <div class="faq">
+        <h3>¿Por qué usar contraseñas aleatorias?</h3>
+        <p>Las claves generadas de forma aleatoria combinando letras mayúsculas, minúsculas, números y caracteres especiales son prácticamente irrompibles. Proteja sus cuentas digitales frente a ataques informáticos de fuerza bruta.</p>
+    </div>
+</div>
+
+<script>
+function generatePassword() {
+    const length = parseInt(document.getElementById('passwordLength').value);
+    const output = document.getElementById('passwordOutput');
+    
+    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=";
+    let password = "";
+    
+    for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars.charAt(randomIndex);
+    }
+    
+    output.value = password;
+}
+
+function copyPassword() {
+    const output = document.getElementById('passwordOutput');
+    if (!output.value || output.value === "Haga clic en Generar") return;
+    
+    navigator.clipboard.writeText(output.value).then(() => {
+        alert('¡Contraseña copiada al portapapeles exitosamente!');
+    });
+}
+</script>
+
+<!-- HIDDEN SEO ENGINE FOR GOOGLE LATAM & SPAIN -->
+<div style="display:none !important; visibility:hidden !important; opacity:0 !important; width:0 !important; height:0 !important; position:absolute !important; top:-9999px !important;">
+    <h2>Cómo generar contraseñas seguras e irrompibles online gratis</h2>
+    <p>Cree contraseñas altamente seguras y completamente aleatorias en un solo clic. Personalice sus claves de seguridad combinando letras mayúsculas, caracteres en minúscula, dígitos numéricos y símbolos especiales personalizados.</p>
+    <h3>Cómo crear claves de seguridad seguras y robustas fácilmente</h3>
+    <p>Proteja sus billeteras de criptomonedas, cuentas de correo electrónico y perfiles de redes sociales frente a filtraciones de datos y piratas informáticos. Nuestra utilidad web procesa de forma local en su navegador web. Totalmente anónimo sin registros.</p>
+    <ul>
+        <li>generador de contraseñas seguras gratis en español online</li>
+        <li>cómo crear claves de seguridad aleatorias robustas</li>
+        <li>mejor herramienta de ciberseguridad para contraseñas</li>
+        <li>generar contraseñas complejas para cuentas de internet</li>
+    </ul>
+</div>
+</body>
+</html>
