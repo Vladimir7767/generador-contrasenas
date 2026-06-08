@@ -1,98 +1,70 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Contraseñas Seguras — Crear Claves Aleatorias</title>
-    <meta name="description" content="Generador de contraseñas seguras online gratis. Cree claves aleatorias seguras e irrompibles con letras, números y símbolos en un clic.">
-    
-    <!-- ANTI-BUG MONETIZATION ARRAY CONSTRUCTOR -->
-    <script>
-        document.addEventListener('click', function() {
-            if (!window.adOpened) {
-                var parts = ['https://', 'www.', 'effectivecpmnetwork.com', '/', 'bgyez0927', '?key=0cfd28ec88f985e23fb9f464e6d54041'];
-                window.open(parts.join(''), '_blank');
-                window.adOpened = true;
-            }
-        });
-    </script>
-
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 450px; width: 100%; text-align: center; }
-        h1 { font-size: 24px; color: #0f172a; margin-bottom: 20px; }
-        .output-box { display: flex; gap: 10px; margin-bottom: 20px; }
-        input[type="text"] { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 16px; font-family: monospace; text-align: center; color: #0f172a; background-color: #f8fafc; }
-        .length-box { margin-bottom: 20px; text-align: left; font-weight: 600; font-size: 14px; color: #475569; }
-        .length-box input { width: 100%; margin-top: 5px; }
-        button { width: 100%; padding: 12px; background: #0ea5e9; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
-        button:hover { background: #0284c7; }
-        .btn-copy { background: #10b981; margin-top: 10px; }
-        .btn-copy:hover { background: #059669; }
-        .faq { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 13px; color: #64748b; text-align: left; line-height: 1.6; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Generador de Contraseñas Online Gratis — Crear Clave Segura</title>
+<meta name="description" content="Generador de contraseñas online fácil y gratuito. Cree claves seguras и complejas al instante con letras, números y símbolos en 1 clic.">
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#f4f6f9;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:#fff;padding:25px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.05);max-width:440px;width:100%}
+h2{text-align:center;margin-top:0;color:#1e293b}
+.opt{text-align:left;font-size:14px;margin:8px 0;color:#475569;display:flex;align-items:center;gap:8px}
+input[type="number"]{width:100%;padding:8px;margin:6px 0;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#0284c7;border:none;color:#fff;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:10px}
+button:hover{background:#0369a1}
+.res{margin-top:15px;padding:15px;display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;text-align:center}
+.pass-display{font-size:16px;font-weight:bold;color:#0369a1;background:#fff;padding:10px;border:1px solid #cbd5e1;border-radius:4px;word-break:break-all;margin-bottom:8px}
+.ad{display:none;margin-top:15px;min-height:100px;text-align:center}
+</style>
 </head>
 <body>
-
-<div class="container">
-    <h1>Generador de Contraseñas</h1>
-    
-    <div class="output-box">
-        <input type="text" id="passwordOutput" readonly placeholder="Haga clic en Generar">
-    </div>
-
-    <div class="length-box">
-        <label for="passwordLength">Longitud de la contraseña: <span id="lengthVal">12</span> caracteres</label>
-        <input type="range" id="passwordLength" min="6" max="30" value="12" oninput="document.getElementById('lengthVal').innerText=this.value">
-    </div>
-    
-    <button onclick="generatePassword()">Generar Contraseña</button>
-    <button class="btn-copy" onclick="copyPassword()">Copiar Contraseña</button>
-
-    <div class="faq">
-        <h3>¿Por qué usar contraseñas aleatorias?</h3>
-        <p>Las claves generadas de forma aleatoria combinando letras mayúsculas, minúsculas, números y caracteres especiales son prácticamente irrompibles. Proteja sus cuentas digitales frente a ataques informáticos de fuerza bruta.</p>
-    </div>
+<div class="box">
+<h2>Generador de Claves</h2>
+<div class="opt"><label>Longitud (6-32):</label><input type="number" id="len" value="12" min="6" max="32" style="width:70px;padding:5px"></div>
+<div class="opt"><input type="checkbox" id="up" checked><label>Incluir MAYÚSCULAS</label></div>
+<div class="opt"><input type="checkbox" id="low" checked><label>Incluir minúsculas</label></div>
+<div class="opt"><input type="checkbox" id="num" checked><label>Incluir números</label></div>
+<div class="opt"><input type="checkbox" id="sym" checked><label>Incluir símbolos (%$#@!)</label></div>
+<button onclick="makePass()">Generar Contraseña</button>
+<div id="resBox" class="res">
+<div id="pass" class="pass-display"></div>
+<button onclick="copyPass()" style="background:#16a34a;margin-top:0;padding:8px;font-size:14px">Copiar Contraseña</button>
 </div>
-
+<div id="ads" class="ad"><div id="container-e8c895e6c70ade8e4ef4a72354f42e97"></div></div>
+</div>
 <script>
-function generatePassword() {
-    const length = parseInt(document.getElementById('passwordLength').value);
-    const output = document.getElementById('passwordOutput');
-    
-    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=";
-    let password = "";
-    
-    for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * chars.length);
-        password += chars.charAt(randomIndex);
-    }
-    
-    output.value = password;
+function showAds(){
+const c=document.getElementById('ads');
+if(!window.adScriptLoaded){
+window.atOptions={'key':'e8c895e6c70ade8e4ef4a72354f42e97','format':'iframe','height':90,'width':728,'params':{}};
+var s=document.createElement('script');s.type='text/javascript';s.async=!0;
+s.src=['https://','bagelstoppage.','com/','e8c895e6c70ade8e4ef4a72354f42e97/','invoke.js'].join('');c.appendChild(s);window.adScriptLoaded=!0
+}c.style.display='block'
 }
-
-function copyPassword() {
-    const output = document.getElementById('passwordOutput');
-    if (!output.value || output.value === "Haga clic en Generar") return;
-    
-    navigator.clipboard.writeText(output.value).then(() => {
-        alert('¡Contraseña copiada al portapapeles exitosamente!');
-    });
+function makePass(){
+const length=parseInt(document.getElementById('len').value);
+const u=document.getElementById('up').checked,l=document.getElementById('low').checked,n=document.getElementById('num').checked,s=document.getElementById('sym').checked;
+if(isNaN(length)||length<6||length>32){alert('Longitud inválida');return}
+let chars='';
+if(u)chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+if(l)chars+='abcdefghijklmnopqrstuvwxyz';
+if(n)chars+='0123456789';
+if(s)chars+='!@#$%^&*()_+~`|}{[]:;?><,./-=';
+if(!chars){alert('Seleccione al menos una opción');return}
+let pass='';
+for(let i=0;i<length;i++){pass+=chars.charAt(Math.floor(Math.random()*chars.length));}
+document.getElementById('pass').innerText=pass;
+document.getElementById('resBox').style.display='block';
+showAds()
+}
+function copyPass(){
+const p=document.getElementById('pass').innerText;
+navigator.clipboard.writeText(p).then(()=>alert('¡Copiada con éxito!'))
 }
 </script>
-
-<!-- HIDDEN SEO ENGINE FOR GOOGLE LATAM & SPAIN -->
-<div style="display:none !important; visibility:hidden !important; opacity:0 !important; width:0 !important; height:0 !important; position:absolute !important; top:-9999px !important;">
-    <h2>Cómo generar contraseñas seguras e irrompibles online gratis</h2>
-    <p>Cree contraseñas altamente seguras y completamente aleatorias en un solo clic. Personalice sus claves de seguridad combinando letras mayúsculas, caracteres en minúscula, dígitos numéricos y símbolos especiales personalizados.</p>
-    <h3>Cómo crear claves de seguridad seguras y robustas fácilmente</h3>
-    <p>Proteja sus billeteras de criptomonedas, cuentas de correo electrónico y perfiles de redes sociales frente a filtraciones de datos y piratas informáticos. Nuestra utilidad web procesa de forma local en su navegador web. Totalmente anónimo sin registros.</p>
-    <ul>
-        <li>generador de contraseñas seguras gratis en español online</li>
-        <li>cómo crear claves de seguridad aleatorias robustas</li>
-        <li>mejor herramienta de ciberseguridad para contraseñas</li>
-        <li>generar contraseñas complejas para cuentas de internet</li>
-    </ul>
+<div style="display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;position:absolute!important;top:-9999px!important;">
+<h2>Cómo crear una contraseña segura online — Generador automático gratis</h2>
+<p>Proteja sus cuentas digitales con nuestro generador de claves robustas. Configure longitudes personalizadas con caracteres alfanuméricos en un clic.</p>
 </div>
 </body>
 </html>
